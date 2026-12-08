@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전시 리셉션 | 3D 온라인 전시 아카이브</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a24;
+      --surface-2: #1f2433;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #6ee7b7;
+      --accent-2: #60a5fa;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header.reception-hero {
+      background: linear-gradient(135deg, rgba(110, 231, 183, 0.12), rgba(96, 165, 250, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: rgba(110, 231, 183, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 0.98rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .search-input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(110, 231, 183, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .category-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: rgba(96, 165, 250, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .author {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .platform {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .visit-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #09110e;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+    }
+
+    .visit-link:hover {
+      filter: brightness(1.05);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="reception-hero">
+      <span class="badge">EXHIBITION RECEPTION</span>
+      <h1>3D 온라인 전시 리셉션 보드</h1>
+      <p class="subtitle">
+        참여 학생들이 제작한 3D 공간과 인터랙티브 전시 링크를 한곳에서 둘러볼 수 있는 리셉션 연결 게시판입니다.
+      </p>
+    </header>
+
+    <section class="controls" aria-label="전시 필터 및 검색">
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-category="전체">전체</button>
+        <button class="filter-btn" data-category="3D 공간">3D 공간</button>
+        <button class="filter-btn" data-category="인터랙티브">인터랙티브</button>
+        <button class="filter-btn" data-category="메타버스">메타버스</button>
+      </div>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="작품명 또는 학생 이름 검색..."
+        aria-label="작품명 또는 학생 이름 검색"
+      />
+    </section>
+
+    <main class="grid" id="exhibitionGrid"></main>
+  </div>
+
+  <script>
+    // 아래 배열에 학생들의 3D 전시 링크 정보를 추가하거나 수정하세요.
+    const EXHIBITIONS = [
+      {
+        id: 1,
+        title: "빛과 잔상의 파빌리온",
+        author: "김민준",
+        category: "3D 공간",
+        platform: "Three.js / WebGL",
+        description: "시간대별 자연광 변화를 체험할 수 있도록 구성한 소규모 건축 전시 공간입니다.",
+        url: "https://example.com/pavilion-3d"
+      },
+      {
+        id: 2,
+        title: "기억의 정원 산책로",
+        author: "이서연",
+        category: "메타버스",
+        platform: "ZEPETO / 3D World",
+        description: "일상 속 오브제를 3D 조각으로 재배치해 걸으며 감상하는 온라인 전시관입니다.",
+        url: "https://example.com/memory-garden"
+      },
+      {
+        id: 3,
+        title: "소리 반응형 큐브 갤러리",
+        author: "박지호",
+        category: "인터랙티브",
+        platform: "Web 3D",
+        description: "마우스 움직임과 사운드 변화에 따라 공간 구조물이 반응하는 실험적 전시입니다.",
+        url: "https://example.com/sound-cube"
+      }
+    ];
+
+    const grid = document.getElementById("exhibitionGrid");
+    const filterBar = document.getElementById("filterBar");
+    const searchInput = document.getElementById("searchInput");
+
+    let selectedCategory = "전체";
+    let searchQuery = "";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderExhibitions() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = EXHIBITIONS.filter((item) => {
+        const matchesCategory =
+          selectedCategory === "전체" || item.category === selectedCategory;
+        const matchesQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.author.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q);
+        return matchesCategory && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">조건에 맞는 3D 전시 링크가 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="category-tag">${escapeHtml(item.category)}</span>
+                <span class="author">${escapeHtml(item.author)}</span>
+              </div>
+              <h2 class="title">${escapeHtml(item.title)}</h2>
+              <p class="desc">${escapeHtml(item.description)}</p>
+            </div>
+            <div class="card-footer">
+              <span class="platform">${escapeHtml(item.platform)}</span>
+              <a
+                class="visit-link"
+                href="${escapeHtml(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                전시 입장 ↗
+              </a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+
+      document
+        .querySelectorAll(".filter-btn")
+        .forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCategory = btn.dataset.category;
+      renderExhibitions();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderExhibitions();
+    });
+
+    renderExhibitions();
+  </script>
+</body>
+</html>
